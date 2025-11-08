@@ -507,7 +507,7 @@ func (v *vbmeta) rollbackIndexCommand(ctx android.ModuleContext) string {
 	} else {
 		toybox := ctx.Config().PrebuiltBuildTool(ctx, "toybox").String()
 		// Take the first line and remove the newline char
-		return "$(" + toybox + " date -d 'TZ=\"GMT\" " + ctx.Config().PlatformSecurityPatch() + "' +%s | " + toybox + " head -1 | " + toybox + " tr -d '\n'" + ")"
+		return "$(" + toybox + " date -u -d " + ctx.Config().PlatformSecurityPatch() + " +%s | " + toybox + " head -1 | " + toybox + " tr -d '\n'" + ")"
 	}
 }
 

@@ -17,12 +17,28 @@ var (
 		"VirtualGamepad":             true,
 	}
 
+	lightningLegacyOptimizationRequirementExemptionAllowlist = map[string]bool{
+		"GameSpace":                  true,
+		"LineageSetupWizard":         true,
+		"SystemUIClocks-BigNum":      true,
+		"SystemUIClocks-Calligraphy": true,
+		"SystemUIClocks-Growth":      true,
+		"SystemUIClocks-Inflate":     true,
+		"SystemUIClocks-Metro":       true,
+		"SystemUIClocks-NumOverlap":  true,
+		"SystemUIClocks-Weather":     true,
+		"SystemUIClocks-Words":       true,
+	}
+
 	// Union of aosp and internal allowlists
 	LegacyOptimizationRequirementExemptionAllowlist = map[string]bool{}
 )
 
 func init() {
 	for k, v := range aospLegacyOptimizationRequirementExemptionAllowlist {
+		LegacyOptimizationRequirementExemptionAllowlist[k] = v
+	}
+	for k, v := range lightningLegacyOptimizationRequirementExemptionAllowlist {
 		LegacyOptimizationRequirementExemptionAllowlist[k] = v
 	}
 }
